@@ -7,3 +7,11 @@ __pycache__/
 *.pyc
 .venv/
 .DS_Store
+
+# Tải video: cookie đăng nhập và dữ liệu cá nhân, KHÔNG đưa lên git
+cookies.txt
+links.txt
+links_loi.txt
+da_tai.jsonl
+caption_goc/
+input_da_lam/

@@ -1,0 +1,33 @@
+TẢI VIDEO HÀNG LOẠT + GẮN LOGO (1 LẦN BẤM)
+
+CÀI ĐẶT (1 lần)
+Bấm đúp 1_CAI_DAT_MOT_LAN.bat lần nữa để cài thêm yt-dlp (đã thêm vào requirements.txt).
+
+DÙNG HÀNG TUẦN
+1. Dọn thư mục input/ (chuyển clip tuần trước đi chỗ khác), nếu không tool logo sẽ làm lại cả clip cũ.
+2. Mở links.txt, dán link reel đã chọn, mỗi dòng 1 link, theo đúng thứ tự đăng.
+   Có thể thêm tên file sau link (cách 1 dấu cách), kèm cờ của tool logo nếu cần:
+     https://www.instagram.com/reel/ABC123/  1. Hoi An night
+     https://www.instagram.com/reel/XYZ789/  2. Sapa cafe _low
+   Số đầu tên = thứ tự bài trên sheet (1 đến 14). Link nào lỗi phải tải lại thì vẫn giữ đúng số cũ.
+   Không ghi số thì tool đánh 1, 2, 3... theo thứ tự dòng. Không ghi tên thì lấy vài chữ đầu caption gốc.
+3. Bấm đúp 4_TAI_VIDEO_VA_GAN_LOGO.bat
+   -> video tải về input/ với tên dạng "1. Hoi An night.mp4"
+   -> tự chạy gắn logo, kết quả ở output/ như cũ
+   -> caption gốc + link + @creator của từng clip lưu trong caption_goc/<ngày>.md
+4. Viết caption: mở chat Claude trong project Tivena, nói "viết caption tuần này".
+   Claude đọc file caption_goc mới nhất và viết caption theo house style, credit creator.
+
+Link đã tải sẽ được ghi nhớ (da_tai.jsonl), chạy lại không tải trùng.
+Link lỗi được ghi vào links_loi.txt kèm lý do.
+Hỗ trợ cả link TikTok, Facebook, YouTube Shorts.
+
+KHI INSTAGRAM BÁO "login required" / "rate-limit"
+Instagram hay chặn tải khi không đăng nhập. Cách xử lý:
+1. Dùng 1 tài khoản Instagram PHỤ (không dùng tài khoản Tivena, tránh bị khoá trang).
+2. Trên Chrome, cài extension "Get cookies.txt LOCALLY".
+3. Đăng nhập tài khoản phụ trên instagram.com, bấm vào extension > Export.
+4. Đổi tên file vừa tải thành cookies.txt, bỏ vào thư mục này (cạnh tai_video.py).
+5. Chạy lại 4_TAI_VIDEO_VA_GAN_LOGO.bat (dán lại các link trong links_loi.txt vào links.txt).
+Cookie hết hạn sau vài tuần, lỗi lại thì export lại. File cookies.txt KHÔNG đưa lên git (đã chặn trong .gitignore)
+và không gửi cho ai, vì ai có file này là vào được tài khoản đó.
