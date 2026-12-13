@@ -1,0 +1,7 @@
+# Video đầu vào/đầu ra không đưa lên git (nặng, tạo lại được)
+input/*
+output/*
+!input/.gitkeep
+!output/.gitkeep
+__pycache__/
+*.pyc

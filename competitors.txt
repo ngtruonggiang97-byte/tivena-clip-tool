@@ -1,0 +1,6 @@
+# Mỗi dòng 1 tên/handle của đối thủ (không cần @).
+# Nếu tên này xuất hiện trong ~10 giây cuối clip (kiểu outro "follow @abc"),
+# tool tự cắt từ chỗ đó tới hết clip rồi nối outro Tivena.
+# Ví dụ:
+# xehetxang.93
+# lesstouristytoursvietnam

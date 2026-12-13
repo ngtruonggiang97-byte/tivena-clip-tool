@@ -1,0 +1,60 @@
+CÔNG CỤ GẮN LOGO TIVENA - CHẠY HÀNG LOẠT
+
+CÀI ĐẶT (làm 1 lần)
+Bấm đúp 1_CAI_DAT_MOT_LAN.bat. File này tự cài Python và ffmpeg qua winget nếu máy chưa có
+(Windows có thể hỏi quyền, bấm Yes). Nếu nó báo "đóng cửa sổ rồi bấm đúp lại" thì làm đúng như vậy,
+lần chạy thứ 2 sẽ cài nốt thư viện. Lần đầu OCR sẽ tải model nên hơi lâu.
+
+DÙNG HÀNG TUẦN
+1. Bỏ tất cả clip gốc vào thư mục input/
+2. Bấm đúp 2_CHAY.bat
+3. Lấy video trong output/ (đuôi _tivena.mp4).
+4. Mở output/preview/ lướt qua ảnh preview (4 khung hình mỗi clip) để kiểm tra nhanh.
+5. Mở report.csv hoặc xem cuối cửa sổ chạy: clip nào ghi "REVIEW" là logo có thể đè chữ, cần xem kỹ.
+
+Clip đã có trong output/ sẽ được bỏ qua. Muốn làm lại toàn bộ (ghi đè): bấm đúp 3_CHAY_LAI_TAT_CA.bat
+
+TỰ CHỌN VỊ TRÍ CHO TỪNG CLIP
+Tool tự dò chữ và ưu tiên đặt logo Ở TRÊN (trượt lên cao nếu chữ hơi thấp). Chỉ khi chữ quá sát đỉnh,
+không còn chỗ ở trên, logo mới xuống dưới (khoảng 1/3 từ đáy).
+Muốn ép vị trí, thêm _top hoặc _low vào tên file gốc, ví dụ: hanoi_cafe_low.mp4
+
+XỬ LÝ WATERMARK CỦA BÊN KHÁC
+Tool tự tìm dòng chữ NHỎ, đứng yên một chỗ qua nhiều khung hình (thường là tên/handle của page khác).
+Nếu thấy, tool XÓA dòng chữ đó bằng bộ lọc delogo của ffmpeg (tô lại từ pixel xung quanh), rồi gắn logo Tivena
+theo luật trên/dưới như bình thường. Cột ghi_chu trong report.csv và cửa sổ chạy cho biết đã xóa chữ gì.
+- Kết quả có thể hơi nhòe ở vùng nền phức tạp (hàng rào, lá cây). Hãy xem lại đúng chỗ đó trong video.
+- Tắt cho 1 clip: thêm _nocover vào tên file gốc. Tắt cho cả lô: python tivena_logo.py --wm-mode off
+- Kiểu cũ (logo đè nền trắng viền mờ): python tivena_logo.py --wm-mode plate
+- Dùng _top hoặc _low thì tool KHÔNG xử lý watermark (ép vị trí được ưu tiên) và ghi REVIEW.
+- Giới hạn: watermark di chuyển (nảy quanh khung), chỉ hiện vài giây, là hình/logo (không phải chữ),
+  hoặc quá mờ sẽ không được phát hiện. Clip nào còn sót watermark thì xem preview để biết.
+- Có thể nhận nhầm chữ nhỏ đứng yên khác (biển hiệu trong cảnh) là watermark và làm nhòe chỗ đó. Thấy vậy thì dùng _nocover.
+
+OUTRO TIVENA (TỰ ĐỘNG NỐI)
+Mỗi video ra đều được nối outro Tivena ở cuối (file outtro/Outtro.mp4, tự scale cho vừa khung hình clip).
+Muốn đổi outro: thay file outtro/Outtro.mp4. Tắt: python tivena_logo.py --no-outro
+
+CẮT OUTRO CỦA ĐỐI THỦ (reup có đoạn cuối chứa logo/tên page khác)
+Có 2 cách, tool cắt từ chỗ đó tới hết clip rồi nối outro Tivena:
+1. Tự động (KHÔNG cần nhập tên): tool nhận diện end card bằng đặc điểm: các dòng chữ MỚI hiện ra ở cuối clip,
+   đứng yên tới hết clip, ở chỗ phần thân clip chưa từng có chữ (caption địa danh đổi liên tục thì không bị tính).
+   Chỉ xét 6 giây cuối; cần >= 2 dòng chữ như vậy, nằm GIỮA khung và xếp gọn thành 1 khối (kiểu logo + "Follow us...").
+   Watermark của đối thủ chạy xuyên suốt video KHÔNG bị coi là outro (chỉ bị xóa bằng delogo như trước).
+   Tool không tự cắt nếu phần bị cắt > 40% clip hoặc phần còn lại < 3 giây; khi đó ghi REVIEW.
+   Giới hạn: end card chỉ có HÌNH logo, không có chữ, thì OCR không thấy -> dùng cách 2.
+2. Thủ công (chắc nhất, dùng khi outro chỉ là hình logo, OCR không đọc được): thêm _cut<số giây> vào tên file gốc,
+   ví dụ hanoi_cut3.5.mp4 = cắt 3.5 giây cuối. Hoặc tạo file <tên clip>.cut.txt chỉ chứa số giây.
+Tắt tự động cho 1 clip: thêm _nocut vào tên. Tắt cho cả lô: --no-cut. Cột ghi_chu trong report.csv cho biết đã cắt bao nhiêu giây.
+Xem lại clip đã cắt xem có cắt đúng chỗ không.
+
+CHỈNH KÍCH THƯỚC / VỊ TRÍ
+python tivena_logo.py --logo-width 0.20     (nhỏ hơn; mặc định 0.24 = 24% chiều rộng video)
+python tivena_logo.py --low-y 0.72          (vị trí logo khi ở dưới; mặc định 0.68)
+python tivena_logo.py --top-y 0.09          (vị trí mặc định khi logo ở trên; mặc định 0.11)
+python tivena_logo.py --crf 24              (file nhẹ hơn, giảm chút chất lượng; mặc định 22)
+
+GIỚI HẠN
+- Logo đứng yên cả clip. Clip nào chữ nhảy vị trí giữa chừng thì tool chọn chỗ ít đè nhất và báo REVIEW.
+- OCR có thể sót chữ rất nhỏ hoặc chữ nghệ thuật; vì vậy vẫn nên lướt preview.
+- Muốn đổi logo: bỏ file PNG nền trong suốt vào thư mục logo/ (tên gì cũng được; nếu có nhiều file, tool dùng file mới nhất). Logo cần có sẵn viền trắng, tool không tự thêm glow.
