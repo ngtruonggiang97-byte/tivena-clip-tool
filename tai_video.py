@@ -173,7 +173,7 @@ def main():
     print()
     print(f"Tải xong: {len(ok)} | Bỏ qua: {len(skipped)} | Lỗi: {len(failed)}")
     if ok:
-        print(f"Caption gốc: caption_goc\\{cap_file.name}")
+        print(f"Caption gốc: caption_goc/{cap_file.name}")
     if failed:
         with FAILED.open("w", encoding="utf-8") as f:
             for url, msg in failed:
