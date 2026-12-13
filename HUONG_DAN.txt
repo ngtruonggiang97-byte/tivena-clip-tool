@@ -25,7 +25,7 @@ Nếu thấy, tool XÓA dòng chữ đó bằng bộ lọc delogo của ffmpeg (
 theo luật trên/dưới như bình thường. Cột ghi_chu trong report.csv và cửa sổ chạy cho biết đã xóa chữ gì.
 - Kết quả có thể hơi nhòe ở vùng nền phức tạp (hàng rào, lá cây). Hãy xem lại đúng chỗ đó trong video.
 - Tắt cho 1 clip: thêm _nocover vào tên file gốc. Tắt cho cả lô: python tivena_logo.py --wm-mode off
-- Kiểu cũ (logo đè nền trắng viền mờ): python tivena_logo.py --wm-mode plate
+
 - Dùng _top hoặc _low thì tool KHÔNG xử lý watermark (ép vị trí được ưu tiên) và ghi REVIEW.
 - Giới hạn: watermark di chuyển (nảy quanh khung), chỉ hiện vài giây, là hình/logo (không phải chữ),
   hoặc quá mờ sẽ không được phát hiện. Clip nào còn sót watermark thì xem preview để biết.
